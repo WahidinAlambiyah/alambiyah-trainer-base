@@ -2,12 +2,18 @@ import { NestFactory } from "@nestjs/core";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import { AppModule } from "./app.module";
+import { GlobalExceptionFilter } from "./common/filters/http-exception.filter";
+import { TransformInterceptor } from "./common/interceptors/transform.interceptor";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // ─── Global Prefix ──────────────────────────────────────────────────────
-  app.setGlobalPrefix("api");
+  // ─── Global Prefix (health endpoint excluded) ───────────────────────────
+  app.setGlobalPrefix("api", { exclude: ["health"] });
+
+  // ─── Global Filters & Interceptors ──────────────────────────────────────
+  app.useGlobalFilters(new GlobalExceptionFilter());
+  app.useGlobalInterceptors(new TransformInterceptor());
 
   // ─── API Versioning ─────────────────────────────────────────────────────
   app.enableVersioning({
@@ -50,6 +56,7 @@ async function bootstrap() {
 
   const port = process.env.API_PORT ?? 3001;
   await app.listen(port);
+  console.log(`⚡ Health check: http://localhost:${port}/health`);
   console.log(`⚡ API running on http://localhost:${port}/api`);
   console.log(`📖 Swagger docs at http://localhost:${port}/api/docs`);
 }
