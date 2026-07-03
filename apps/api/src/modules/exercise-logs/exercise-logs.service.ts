@@ -2,23 +2,30 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class ExerciseLogsService {
-  findAll() {
+  findBySession(_sessionId: string) {
     return {
-      message: 'Exercise logs list endpoint is ready',
+      message: 'Workout exercises for session endpoint is ready',
       data: [],
     };
   }
 
   findOne(_id: string) {
     return {
-      message: 'Exercise log detail endpoint is ready',
+      message: 'Workout exercise detail endpoint is ready',
       id: _id,
+      sets: [],
     };
   }
 
   create(_data: unknown) {
     return {
-      message: 'Exercise log creation endpoint is ready',
+      message: 'Workout exercise creation endpoint is ready',
+    };
+  }
+
+  addSet(_exerciseId: string, _data: unknown) {
+    return {
+      message: 'Workout set logging endpoint is ready',
     };
   }
 }
