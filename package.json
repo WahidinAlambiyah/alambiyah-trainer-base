@@ -18,5 +18,7 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@vly-ai/integrations": "^0.6.12"
+  }
 }
