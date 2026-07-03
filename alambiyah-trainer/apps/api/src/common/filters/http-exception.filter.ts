@@ -4,56 +4,53 @@ import {
   ArgumentsHost,
   HttpException,
   HttpStatus,
-} from "@nestjs/common";
-import { Response } from "express";
-
-interface ErrorResponse {
-  statusCode: number;
-  message: string;
-  error: string;
-  timestamp: string;
-  path: string;
-}
+  Logger,
+} from '@nestjs/common';
+import { Request, Response } from 'express';
 
 @Catch()
-export class GlobalExceptionFilter implements ExceptionFilter {
+export class HttpExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(HttpExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
-    const request = ctx.getRequest();
+    const request = ctx.getRequest<Request>();
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
-    let message = "Internal server error";
-    let error = "Internal Server Error";
+    let message = 'Internal server error';
+    let errors: unknown = null;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
-      const exResponse = exception.getResponse();
+      const exceptionResponse = exception.getResponse();
 
-      if (typeof exResponse === "string") {
-        message = exResponse;
-      } else if (typeof exResponse === "object") {
-        const resp = exResponse as Record<string, unknown>;
-        message = (resp.message as string) ?? message;
-        error = (resp.error as string) ?? error;
-      }
+      if (typeof exceptionResponse === 'string') {
+        message = exceptionResponse;
+      } else if (typeof exceptionResponse === 'object') {
+        const resp = exceptionResponse as Record<string, unknown>;
+        message = (resp.message as string) || exception.message;
+        errors = resp.errors || null;
 
-      if (status === HttpStatus.INTERNAL_SERVER_ERROR) {
-        console.error("Unhandled exception:", exception);
+        if (Array.isArray(resp.message)) {
+          message = 'Validation failed';
+          errors = resp.message;
+        }
       }
-    } else if (exception instanceof Error) {
-      console.error("Unhandled exception:", exception);
-      message = exception.message;
     }
 
-    const errorResponse: ErrorResponse = {
+    this.logger.error(
+      `${request.method} ${request.url} - ${status} - ${message}`,
+      exception instanceof Error ? exception.stack : undefined,
+    );
+
+    response.status(status).json({
+      success: false,
       statusCode: status,
-      message: Array.isArray(message) ? message.join(", ") : message,
-      error,
+      message,
+      errors,
       timestamp: new Date().toISOString(),
       path: request.url,
-    };
-
-    response.status(status).json(errorResponse);
+    });
   }
 }

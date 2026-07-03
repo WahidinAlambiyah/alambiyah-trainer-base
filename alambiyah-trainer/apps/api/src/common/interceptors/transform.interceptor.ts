@@ -3,11 +3,11 @@ import {
   NestInterceptor,
   ExecutionContext,
   CallHandler,
-} from "@nestjs/common";
-import { Observable } from "rxjs";
-import { map } from "rxjs/operators";
+} from '@nestjs/common';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
-export interface ApiResponse<T> {
+export interface ApiResponseWrapper<T> {
   success: boolean;
   data: T;
   timestamp: string;
@@ -15,17 +15,18 @@ export interface ApiResponse<T> {
 
 @Injectable()
 export class TransformInterceptor<T>
-  implements NestInterceptor<T, ApiResponse<T>>
+  implements NestInterceptor<T, ApiResponseWrapper<T>>
 {
   intercept(
     context: ExecutionContext,
     next: CallHandler<T>,
-  ): Observable<ApiResponse<T>> {
+  ): Observable<ApiResponseWrapper<T>> {
+    const now = new Date().toISOString();
     return next.handle().pipe(
       map((data) => ({
         success: true,
         data,
-        timestamp: new Date().toISOString(),
+        timestamp: now,
       })),
     );
   }

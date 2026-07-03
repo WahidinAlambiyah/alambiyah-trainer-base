@@ -1,26 +1,54 @@
-// ─── API ────────────────────────────────────────────────────────────────────
+export const API_PREFIX = 'api';
+export const API_PORT = 3001;
+export const WEB_PORT = 3000;
 
-export const API_PREFIX = "/api";
-export const API_VERSION = "v1";
+export const EXERCISE_CATEGORIES = [
+  'strength',
+  'cardio',
+  'flexibility',
+  'balance',
+  'hiit',
+  'bodyweight',
+] as const;
 
-// ─── Pagination ─────────────────────────────────────────────────────────────
+export const MUSCLE_GROUPS = [
+  'chest',
+  'back',
+  'shoulders',
+  'biceps',
+  'triceps',
+  'legs',
+  'glutes',
+  'core',
+  'full_body',
+  'cardio',
+] as const;
 
-export const DEFAULT_PAGE_SIZE = 20;
-export const MAX_PAGE_SIZE = 100;
+export const DIFFICULTY_LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 
-// ─── AI ─────────────────────────────────────────────────────────────────────
+export const WORKOUT_SESSION_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'] as const;
 
-export const AI_PROVIDERS = ["openai", "anthropic", "google"] as const;
+export const CHAT_MESSAGE_ROLES = ['user', 'assistant'] as const;
 
-// ─── Rate Limiting ──────────────────────────────────────────────────────────
+export const RECOMMENDATION_TYPES = [
+  'workout_plan',
+  'exercise_variation',
+  'nutrition_tip',
+  'recovery_advice',
+  'goal_adjustment',
+] as const;
 
-export const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
-export const RATE_LIMIT_MAX_REQUESTS = 100;
+export const FITNESS_GOALS = [
+  'weight_loss',
+  'muscle_gain',
+  'endurance',
+  'flexibility',
+  'general_fitness',
+  'strength',
+] as const;
 
-// ─── Cache ──────────────────────────────────────────────────────────────────
-
-export const CACHE_TTL_SECONDS = {
-  SHORT: 60,
-  MEDIUM: 300,
-  LONG: 3600,
+export const PAGINATION_DEFAULTS = {
+  page: 1,
+  limit: 20,
+  maxLimit: 100,
 } as const;
