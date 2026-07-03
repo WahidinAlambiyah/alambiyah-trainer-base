@@ -1,8 +1,7 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class HealthService {
-  private readonly logger = new Logger(HealthService.name);
   private readonly startTime = Date.now();
 
   check() {

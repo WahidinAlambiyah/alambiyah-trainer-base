@@ -18,7 +18,7 @@ export class TransformInterceptor<T>
   implements NestInterceptor<T, ApiResponseWrapper<T>>
 {
   intercept(
-    context: ExecutionContext,
+    _context: ExecutionContext,
     next: CallHandler<T>,
   ): Observable<ApiResponseWrapper<T>> {
     const now = new Date().toISOString();
