@@ -1,6 +1,6 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AIProvider } from './interfaces/ai-provider.interface';
+import { AIProvider, RecommendationRequest } from './interfaces/ai-provider.interface';
 import { OpenAIProvider } from './providers/openai.provider';
 import { MockProvider } from './providers/mock.provider';
 
@@ -36,30 +36,64 @@ export class AiService implements OnModuleInit {
   }
 
   async chat(message: string, userId?: string) {
-    const response = await this.provider.chat({
-      message,
-      userId: userId || 'anonymous',
-    });
+    try {
+      const response = await this.provider.chat({
+        message,
+        userId: userId || 'anonymous',
+      });
 
-    return {
-      message: 'AI chat endpoint is ready',
-      response: response.content,
-      provider: this.provider.name,
-      metadata: response.metadata,
-    };
+      return {
+        message: 'AI chat endpoint is ready',
+        response: response.content,
+        provider: this.provider.name,
+        metadata: response.metadata,
+      };
+    } catch (error) {
+      this.logger.error(`AI provider "${this.provider.name}" chat failed:`, error);
+      return {
+        message: 'AI chat endpoint is ready',
+        response: 'I\'m sorry, I encountered an error processing your request. Please try again later.',
+        provider: this.provider.name,
+        metadata: { error: 'Provider request failed' },
+      };
+    }
   }
 
   async recommend(userId: string, context?: string) {
-    const response = await this.provider.generateRecommendations({
-      userId,
-      context: context ? JSON.parse(context) : undefined,
-    });
+    let parsedContext: RecommendationRequest['context'] | undefined;
 
-    return {
-      message: 'AI recommendation endpoint is ready',
-      provider: this.provider.name,
-      recommendations: response.recommendations,
-    };
+    if (context) {
+      try {
+        parsedContext = JSON.parse(context) as RecommendationRequest['context'];
+      } catch {
+        throw new BadRequestException(
+          'Invalid context format. The context parameter must be a valid JSON string.',
+        );
+      }
+    }
+
+    try {
+      const response = await this.provider.generateRecommendations({
+        userId,
+        context: parsedContext,
+      });
+
+      return {
+        message: 'AI recommendation endpoint is ready',
+        provider: this.provider.name,
+        recommendations: response.recommendations,
+      };
+    } catch (error) {
+      this.logger.error(
+        `AI provider "${this.provider.name}" generateRecommendations failed:`,
+        error,
+      );
+      return {
+        message: 'Failed to generate recommendations. Please try again later.',
+        provider: this.provider.name,
+        recommendations: [],
+      };
+    }
   }
 
   getCurrentProvider(): string {

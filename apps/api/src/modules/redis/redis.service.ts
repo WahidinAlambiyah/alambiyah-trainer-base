@@ -1,6 +1,6 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import Redis from 'ioredis';
+import { Redis } from '@upstash/redis';
 
 export interface CacheOptions {
   ttl?: number;
@@ -15,7 +15,7 @@ export interface RateLimitResult {
 }
 
 @Injectable()
-export class RedisService implements OnModuleInit, OnModuleDestroy {
+export class RedisService implements OnModuleInit {
   private readonly logger = new Logger(RedisService.name);
   private client: Redis | null = null;
   private enabled = false;
@@ -27,27 +27,17 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
   constructor(private configService: ConfigService) {}
 
-  async onModuleInit() {
+  onModuleInit() {
     const url = this.configService.get<string>('UPSTASH_REDIS_REST_URL');
     const token = this.configService.get<string>('UPSTASH_REDIS_REST_TOKEN');
 
     if (url && token) {
       try {
-        this.client = new Redis({
-          host: url.replace('https://', '').replace(':6379', ''),
-          port: 6379,
-          password: token,
-          tls: {},
-          retryStrategy: (times) => Math.min(times * 50, 2000),
-          maxRetriesPerRequest: 3,
-          lazyConnect: true,
-        });
-
-        await this.client.connect();
+        this.client = new Redis({ url, token });
         this.enabled = true;
-        this.logger.log('Connected to Redis (Upstash)');
+        this.logger.log('Connected to Upstash Redis REST');
       } catch (error) {
-        this.logger.error('Failed to connect to Redis', error);
+        this.logger.error('Failed to initialize Upstash Redis', error);
         this.enabled = false;
       }
     } else {
@@ -62,8 +52,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   async cacheGet<T>(key: string, options?: CacheOptions): Promise<T | null> {
     if (!this.enabled) return null;
     const fullKey = `${options?.prefix || this.CACHE_PREFIX}${key}`;
-    const value = await this.client!.get(fullKey);
-    return value ? JSON.parse(value) : null;
+    const value = await this.client!.get<T>(fullKey);
+    return value ?? null;
   }
 
   async cacheSet(
@@ -73,10 +63,9 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   ): Promise<void> {
     if (!this.enabled) return;
     const fullKey = `${options?.prefix || this.CACHE_PREFIX}${key}`;
-    const serialized = JSON.stringify(value);
     const ttl = options?.ttl || 300; // default 5 minutes
 
-    await this.client!.setex(fullKey, ttl, serialized);
+    await this.client!.set(fullKey, value, { ex: ttl });
   }
 
   async cacheDel(key: string, prefix?: string): Promise<void> {
@@ -111,8 +100,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     const now = Date.now();
     const window = now + windowSeconds * 1000;
 
-    const current = await this.client!.get(key);
-    const count = current ? parseInt(current, 10) : 0;
+    const current = await this.client!.get<number>(key);
+    const count = current ?? 0;
 
     if (count >= maxRequests) {
       const ttl = await this.client!.ttl(key);
@@ -124,10 +113,10 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       };
     }
 
-    await this.client!.multi()
-      .incr(key)
-      .expire(key, windowSeconds)
-      .exec();
+    const p = this.client!.pipeline();
+    p.incr(key);
+    p.expire(key, windowSeconds);
+    await p.exec();
 
     return {
       allowed: true,
@@ -189,23 +178,16 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   // ──────────────────────────────────────────────
 
   isConnected(): boolean {
-    return this.enabled && this.client?.status === 'ready';
+    return this.enabled;
   }
 
   async ping(): Promise<boolean> {
     if (!this.enabled) return false;
     try {
-      const result = await this.client!.ping();
-      return result === 'PONG';
+      await this.client!.ping();
+      return true;
     } catch {
       return false;
-    }
-  }
-
-  async onModuleDestroy() {
-    if (this.client) {
-      await this.client.quit();
-      this.logger.log('Redis connection closed');
     }
   }
 }

@@ -64,6 +64,8 @@ Configure via environment: `AI_PROVIDER=mock` or `AI_PROVIDER=openai`
 
 ## Redis
 
+Upstash Redis REST via @upstash/redis.
+
 Used for:
 
 - **Cache**: Response caching with configurable TTL

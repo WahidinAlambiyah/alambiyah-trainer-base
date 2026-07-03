@@ -23,7 +23,7 @@ docs/           Architecture, database, deployment documentation
 |-------|-----------|
 | Backend | NestJS 11, TypeScript, Prisma 6 |
 | Database | PostgreSQL (Supabase) |
-| Cache | Redis (Upstash) |
+| Cache | Upstash Redis REST via @upstash/redis |
 | Auth | Custom JWT + Refresh Tokens + bcrypt |
 | AI | Provider-agnostic (OpenAI, Mock) |
 | Frontend | Next.js 15, React 19, Tailwind CSS 4 |
