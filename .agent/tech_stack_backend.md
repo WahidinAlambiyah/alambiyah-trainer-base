@@ -1,20 +1,23 @@
-# Tech Stack Specification - Alambiyah AI Personal Trainer
+# Backend Guidelines
 
-## Core Stack
-- **Backend Framework:** Node.js v20+ dengan NestJS (Modular Architecture)
-- **Language:** TypeScript
-- **Database:** Supabase PostgreSQL
-- **ORM:** Prisma Client
-- **Caching & Rate Limiting:** Redis via Upstash (`@nestjs/throttler` + `throttler-storage-redis`)
-- **AI Provider:** Abstraksi Provider (Gemini API & OpenAI API) via Official SDK
+## Current Stack
+- Backend framework: NestJS in `/apps/api`.
+- Language: TypeScript.
+- Database: Supabase PostgreSQL.
+- ORM: Prisma Client.
+- Cache and temporary operational state: Upstash Redis REST through `@upstash/redis`.
+- AI: provider abstraction with mock and future production providers.
 
-## Deployment & Production Architecture
-- **API Hosting:** Vercel Serverless Functions
-- **Database Pooling:** Wajib menggunakan Supabase Connection Pooler (mode Session/Transaction via port 6543) atau Prisma Accelerate untuk mencegah error 'Max Connection Exceeded' akibat sifat stateless serverless.
-- **Runtime Limit Mitigation:** Karena Vercel Hobby Plan membatasi timeout 10 detik, modul AI Chat yang membutuhkan waktu streaming/generative lama disarankan menggunakan Edge Runtime (jika didukung) atau disiapkan untuk migrasi ke Render/Fly.io.
+## Architecture Rules
+- Controllers stay thin.
+- Business logic belongs in services.
+- Database access stays in backend services.
+- Do not couple business logic directly to one AI provider.
+
+## Redis Rules
+Use Upstash Redis REST for cache, rate limiting counters, temporary AI context, session cache, and idempotency keys. Do not recommend alternate Redis clients or persistent Redis socket connections unless a future ADR changes the decision.
 
 ## Security & Validation
-- **Authentication:** Custom JWT (Access Token berumur pendek + Hashed Refresh Token di DB).
-- **Password Hashing:** Bcrypt.
-- **Input Validation:** `class-validator` dan `class-transformer` di tingkat Global Pipes NestJS.
-- **Idempotency:** Gunakan Redis untuk menyimpan Idempotency Key pada endpoint mutasi kritis seperti `POST /api/workout-sessions/start`.
+- Use DTO validation for external input.
+- Do not log secrets, passwords, JWTs, refresh tokens, or full AI context payloads.
+- Authentication uses custom JWT according to ADR-0002.

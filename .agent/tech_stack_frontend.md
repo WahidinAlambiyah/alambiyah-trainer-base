@@ -1,12 +1,18 @@
-# Frontend Tech Stack Specification
+# Frontend Guidelines
 
-## Core Stack
-- **Framework:** Expo (React Native) v50+
-- **Language:** TypeScript
-- **State Management:** React Context API atau Zustand (Lightweight)
-- **Data Fetching:** Axios atau TanStack Query (`@tanstack/react-query`) untuk sinkronisasi otomatis dengan REST API NestJS.
-- **Styling:** Tailwind CSS via NativeWind atau Tamagui.
+## Current Stack
+- Framework: Next.js in `/apps/web`.
+- Language: TypeScript.
+- Styling: Tailwind CSS.
+- Shared contracts: `packages/shared`.
 
-## Communication with Backend
-- Frontend mendengarkan API Base URL yang mengarah ke `api-trainer.alambiyah.com` (Production) atau `http://localhost:3000` (Development).
-- Autentikasi menggunakan JWT. Access token disimpan di memory/state, sedangkan Refresh Token wajib disimpan secara aman menggunakan `expo-secure-store`.
+## Backend Communication
+- Local web URL: `http://localhost:3000`.
+- Local API URL: `http://localhost:3001/api`.
+- Web code must call API endpoints and must not import Prisma or NestJS internals.
+
+## Auth Storage
+Authentication implementation is planned Phase 1 work. Do not document browser token storage behavior as implemented until the auth flow exists.
+
+## Future Mobile
+Mobile is Phase 8 future work. Do not add Expo, React Native, or mobile storage guidance as current implementation.

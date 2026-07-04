@@ -14,7 +14,7 @@ apps/
   web/          Next.js frontend (dashboard, landing page)
 packages/
   shared/       Shared TypeScript types, constants, and interfaces
-docs/           Architecture, database, deployment documentation
+docs/           Engineering handbook, planning, ADRs, and architecture docs
 ```
 
 ## Tech Stack
@@ -78,3 +78,11 @@ pnpm dev:web
 - **Provider pattern** for swappable integrations (AI, cache)
 - **Unused parameters** prefixed with `_` (TypeScript convention)
 - **Conventional commits** recommended
+
+## Engineering Handbook
+
+- Project principles: `docs/project-principles.md`
+- Phase plan: `docs/planning/phases.md`
+- Definition of Done: `docs/planning/definition-of-done.md`
+- ADRs: `docs/adr/`
+- AI agent rules: `.agent/working-rules.md`

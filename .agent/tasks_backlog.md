@@ -1,10 +1,10 @@
-# Project Backlog & Agent Tasks (Monorepo)
+# Task Backlog Pointer
 
-## Phase 1: Authentication Feature (Vertical Slice)
-- [ ] Task 1.1 (Backend): Buat endpoint `/api/auth/register` dan `/api/auth/login` di `/apps/api`.
-- [ ] Task 1.2 (Frontend): Buat layar Register dan Login di `/apps/mobile` menggunakan Expo Router.
-- [ ] Task 1.3 (Integration): Hubungkan layar login frontend dengan API backend dan simpan JWT menggunakan `expo-secure-store`.
+The canonical task backlog is `docs/planning/tasks.md`.
 
-## Phase 2: Workout Logging & Session
-- [ ] Task 2.1 (Backend): Selesaikan endpoint `POST /api/workout-sessions/start` dengan dukungan database pooling.
-- [ ] Task 2.2 (Frontend): Buat halaman dashboard latihan "Mulai Gym" di aplikasi Mobile yang menembak API tersebut.
+Agents must:
+- follow the current phase plan in `docs/planning/phases.md`,
+- avoid future Phase 8 mobile work unless explicitly requested,
+- keep backend work in `apps/api`,
+- keep web work in `apps/web`,
+- keep shared contracts in `packages/shared`.

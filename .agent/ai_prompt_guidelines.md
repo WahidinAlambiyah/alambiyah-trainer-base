@@ -1,18 +1,22 @@
-# AI Prompt Strategy & Guardrails
+# AI Guidelines
 
 ## Context Limitation Strategy
-Untuk menghemat token biaya dan menghindari context window limit, backend tidak boleh mengirimkan mentah-mentah seluruh riwayat latihan user. 
-setiap kali sebuah `workout_session` selesai (`status: completed`), jalankan background job/trigger bagi AI untuk membaca sesi tersebut dan menuliskan 1-2 kalimat ringkasan (AI Memory Summary) ke tabel `ai_memories` atau `user_profiles`.
+Do not send full workout history to the LLM. Build a minimal context payload from:
+- stable profile summary,
+- recent workout summary,
+- active `WorkoutSession` context,
+- current user message.
 
-## Payload Structure ke LLM
-Saat user melakukan chat, backend hanya merakit payload minimalis berikut:
-{
-  "profile": { "age": 32, "goal": "muscle_gain", "level": "beginner" },
-  "ai_memory_summary": "User berlatih dada di sesi terakhir. Mengeluhkan nyeri ringan pada siku kanan saat melakukan Chest Press set ke-3 dengan beban 20kg.",
-  "current_workout_session_active": { "day_name": "Day A", "exercises_left": ["Lat Pulldown", "Seated Row"] },
-  "currentMessage": "Hari ini siku saya sudah mendingan, apa beban chest press tetap sama?"
-}
+## AI Memory Direction
+Current implementation has no `AiMemory` model.
 
-## AI Agent Guardrails (Wajib Dipatuhi)
-1. **Safety First:** Jika mendeteksi kata kunci keluhan fisik fatal seperti 'nyeri hebat', 'pusing', 'kesemutan', atau 'dada sakit', AI harus memberikan respons penanganan pertama: hentikan gerakan, turunkan intensitas, atau istirahat. Jangan pernah memberikan diagnosis medis buatan.
-2. **Progressive Overload Rule:** Berikan rekomendasi kenaikan beban jika user sukses melahap target set/reps (misal 3 set x 12 reps) di 2 sesi berurutan. Berikan saran penurunan beban jika terjadi deload drastis.
+- `UserProfile` stores stable user facts.
+- Future `AiMemory` stores AI-generated summaries and long-term context.
+- Redis may store temporary AI context with TTL.
+
+## Safety Guardrails
+1. Do not provide medical diagnosis.
+2. For red-flag symptoms such as chest pain, severe dizziness, fainting, numbness, sharp pain, or severe shortness of breath, recommend stopping exercise and seeking appropriate medical help.
+3. Distinguish normal fatigue from possible injury in beginner-friendly language.
+4. Keep advice practical and conservative.
+5. Progressive overload rules must be deterministic service logic, not only LLM prompt behavior.
