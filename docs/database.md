@@ -1,11 +1,9 @@
-# Database Documentation
+# Database Documentation Pointer
 
-The canonical database conventions are maintained in:
+Canonical database documentation lives in:
 
-- `docs/architecture/database.md`
+- `docs/03-architecture/database.md`
 
-The canonical schema source is:
+Canonical schema:
 
 - `apps/api/prisma/schema.prisma`
-
-Use current Prisma model names consistently. Do not document future table names as current models.

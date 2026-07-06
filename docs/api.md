@@ -1,19 +1,11 @@
-# API Documentation
+# API Documentation Pointer
 
-The canonical API conventions are maintained in:
+Canonical API documentation lives in:
 
-- `docs/architecture/api-conventions.md`
+- `docs/03-architecture/api-conventions.md`
 
-Current local API base URL:
+Current local API URL:
 
 ```text
 http://localhost:3001/api
 ```
-
-Swagger is available during API development at:
-
-```text
-http://localhost:3001/api/docs
-```
-
-Do not document planned endpoints as implemented. Endpoint-specific documentation should be updated with the feature task that implements the endpoint.

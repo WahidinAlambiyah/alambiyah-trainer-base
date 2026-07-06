@@ -1,11 +1,9 @@
-# Architecture Documentation
+# Architecture Documentation Pointer
 
-Architecture guidance is split into focused documents:
+Canonical architecture documentation lives in:
 
-- `docs/architecture/api-conventions.md`
-- `docs/architecture/database.md`
-- `docs/architecture/coding-standards.md`
-- `docs/architecture/ai-safety.md`
-- `docs/adr/`
-
-Use these documents as the source of truth for future implementation and review.
+- `docs/03-architecture/overview.md`
+- `docs/03-architecture/api-conventions.md`
+- `docs/03-architecture/database.md`
+- `docs/03-architecture/deployment.md`
+- `docs/03-architecture/coding-standards.md`

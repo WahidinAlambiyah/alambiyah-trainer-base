@@ -1,18 +1,19 @@
 # Agent Entry Point
 
-Before making changes, read the relevant project documentation:
+Start here for AI-agent work.
 
-- `docs/project-principles.md`
-- `docs/planning/phases.md`
-- `docs/planning/tasks.md`
-- `docs/planning/definition-of-done.md`
-- `docs/architecture/api-conventions.md`
-- `docs/architecture/database.md`
+## Read First
+- `.agent/context.md`
+- `.agent/startup-checklist.md`
 - `.agent/working-rules.md`
+- `docs/02-planning/phases.md`
+- `docs/02-planning/tasks.md`
 
-## Documentation-Only Tasks
-When the task is documentation-only:
-- Modify documentation files only.
-- Do not modify application code, Prisma schema, package manifests, lockfiles, generated files, or build artifacts.
-- Do not run commands that rewrite source files.
-- If a non-documentation file changes unexpectedly, revert it when safe or report why it changed.
+## Canonical Docs
+- Overview: `docs/00-overview/vision.md`
+- Product: `docs/01-product/`
+- Planning: `docs/02-planning/`
+- Architecture: `docs/03-architecture/`
+- AI: `docs/04-ai/`
+- Development: `docs/05-development/`
+- ADRs: `docs/06-adr/`

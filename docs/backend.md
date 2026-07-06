@@ -1,10 +1,8 @@
-# Backend Documentation
+# Backend Documentation Pointer
 
-Backend guidance is maintained in:
+Backend guidance lives in:
 
-- `docs/architecture/coding-standards.md`
-- `docs/architecture/api-conventions.md`
-- `docs/architecture/database.md`
-- `.agent/backend-guidelines.md`
-
-Backend code belongs in `apps/api`. Business logic belongs in services, and controllers should stay thin.
+- `docs/03-architecture/overview.md`
+- `docs/03-architecture/api-conventions.md`
+- `docs/03-architecture/coding-standards.md`
+- `.agent/backend.md`

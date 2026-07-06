@@ -1,88 +1,31 @@
 # Alambiyah Trainer
 
-**AI-powered personal trainer platform.**
+AI-assisted personal training platform built as a long-term portfolio engineering project with a possible future commercial direction.
 
-A production-grade monorepo built with NestJS, Next.js, and TypeScript — designed for maintainability, scalability, and clean architecture.
+## Current Status
+Current phase: Phase 0 - Foundation.
 
----
-
-## Architecture
-
-```
-apps/
-  api/          NestJS REST API (REST, JWT auth, Prisma, Redis, AI)
-  web/          Next.js frontend (dashboard, landing page)
-packages/
-  shared/       Shared TypeScript types, constants, and interfaces
-docs/           Engineering handbook, planning, ADRs, and architecture docs
-```
+The project is not commercially ready. Documentation, architecture governance, and phase planning are the current source of truth before product implementation expands.
 
 ## Tech Stack
+- Backend: NestJS, Prisma, Supabase PostgreSQL.
+- Web: Next.js.
+- Shared package: TypeScript contracts in `packages/shared`.
+- Redis: Upstash Redis REST.
+- AI: provider abstraction with mock provider.
+- Monorepo: pnpm workspaces.
 
-| Layer | Technology |
-|-------|-----------|
-| Backend | NestJS 11, TypeScript, Prisma 6 |
-| Database | PostgreSQL (Supabase) |
-| Cache | Upstash Redis REST via @upstash/redis |
-| Auth | Custom JWT + Refresh Tokens + bcrypt |
-| AI | Provider-agnostic (OpenAI, Mock) |
-| Frontend | Next.js 15, React 19, Tailwind CSS 4 |
-| Monorepo | pnpm workspaces |
-
-## Quick Start
-
-```bash
-pnpm install
-
-# Generate Prisma client
-pnpm db:generate
-
-# Start API + Web
-pnpm dev
-
-# Or individually:
-pnpm dev:api
-pnpm dev:web
-```
-
-## Services
-
+## Local URLs
 | Service | URL |
-|---------|-----|
-| Web App | http://localhost:3000 |
+|---|---|
+| Web | http://localhost:3000 |
 | API | http://localhost:3001/api |
+| API Docs | http://localhost:3001/api/docs |
 | Health | http://localhost:3001/health |
-| Swagger Docs | http://localhost:3001/api/docs |
 
-## Project Roadmap
-
-- [x] Monorepo setup with pnpm workspaces
-- [x] NestJS API scaffold with modular architecture
-- [x] Prisma schema with enums, 10+ models, proper relations
-- [x] JWT authentication structure (bcrypt, refresh tokens, roles)
-- [x] Provider-agnostic AI module (OpenAI, Mock)
-- [x] Redis abstraction (cache, rate limiting, sessions, AI memory)
-- [ ] Full JWT strategy implementation
-- [ ] User registration and authentication endpoints
-- [ ] Exercise library CRUD
-- [ ] Workout session tracking
-- [ ] AI chat integration
-- [ ] Progress tracking and analytics
-- [ ] Web dashboard
-
-## Coding Standards
-
-- **TypeScript strict mode** enabled across all packages
-- **ESLint** + **Prettier** for consistent code style
-- **NestJS module pattern**: controller → service → DTO → module
-- **Provider pattern** for swappable integrations (AI, cache)
-- **Unused parameters** prefixed with `_` (TypeScript convention)
-- **Conventional commits** recommended
-
-## Engineering Handbook
-
-- Project principles: `docs/project-principles.md`
-- Phase plan: `docs/planning/phases.md`
-- Definition of Done: `docs/planning/definition-of-done.md`
-- ADRs: `docs/adr/`
-- AI agent rules: `.agent/working-rules.md`
+## Documentation
+- Handbook overview: `docs/00-overview/vision.md`
+- Phase plan: `docs/02-planning/phases.md`
+- Task backlog: `docs/02-planning/tasks.md`
+- Architecture overview: `docs/03-architecture/overview.md`
+- AI agent guide: `.agent/AGENTS.md`
