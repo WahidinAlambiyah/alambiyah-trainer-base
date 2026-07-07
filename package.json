@@ -2,6 +2,7 @@
   "name": "alambiyah-trainer",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@11.1.2",
   "description": "Alambiyah Trainer - AI-powered personal trainer platform",
   "scripts": {
     "dev": "pnpm --parallel -r dev",

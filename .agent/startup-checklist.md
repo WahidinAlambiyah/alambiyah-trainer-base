@@ -8,6 +8,7 @@ Before making changes:
 - Read `docs/02-planning/phase-1-authentication-design.md` before auth implementation work.
 - Confirm task scope and allowed files.
 - Confirm out-of-scope items.
+- Confirm package-manager work uses pnpm and does not introduce npm, Yarn, or Bun lockfiles.
 - Avoid future phase work.
 - Avoid architecture changes without an ADR.
 - For DB-changing tasks, check the migration baseline decision in `docs/03-architecture/database.md`.

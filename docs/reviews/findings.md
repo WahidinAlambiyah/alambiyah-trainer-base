@@ -184,19 +184,19 @@ High
 
 Status
 
-Mitigated
+Resolved
 
 Current Situation
 
-pnpm is documented as canonical, but non-canonical lockfiles are present and the root package metadata does not enforce a pnpm version.
+pnpm is documented and enforced as canonical. Root `package.json` includes `packageManager`, non-canonical lockfiles have been removed, and `pnpm-lock.yaml` exists.
 
 Impact
 
-Dependency resolution can drift between contributors and agents.
+Dependency resolution is now anchored to pnpm and the canonical pnpm lockfile.
 
 Recommendation
 
-Follow `docs/05-development/package-manager.md`. Do not mark this resolved until lockfile cleanup and package-manager enforcement are handled in an approved config task.
+Continue following `docs/05-development/package-manager.md`. Do not reintroduce npm, Yarn, or Bun lockfiles.
 
 Target Phase
 

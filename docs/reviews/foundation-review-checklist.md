@@ -7,8 +7,8 @@ Current decision: PASS WITH RECOMMENDATIONS
 | Status | Item | Explanation |
 |---|---|---|
 | PASS | Monorepo structure | `apps/api`, `apps/web`, `packages/shared`, `docs`, and `.agent` are present. |
-| ACCEPTED RISK | Package-manager state | pnpm is canonical, but `bun.lock` and `package-lock.json` remain. Cleanup is tracked as follow-up work. |
-| PARTIAL | Generated artifact hygiene | Repository hygiene still needs a focused cleanup pass for generated artifacts and lockfile consistency. |
+| PASS | Package-manager state | pnpm is enforced with root `packageManager`, `pnpm-lock.yaml` exists, and non-canonical lockfiles are removed. |
+| PARTIAL | Generated artifact hygiene | Repository hygiene may still need a focused cleanup pass for generated artifacts outside package-manager lockfiles. |
 
 ## Documentation
 
@@ -56,7 +56,7 @@ Current decision: PASS WITH RECOMMENDATIONS
 | Status | Item | Explanation |
 |---|---|---|
 | PASS | Git workflow | Branch, commit, PR, and documentation-only guidance exist. |
-| PASS | Package-manager policy | pnpm is canonical and non-pnpm lockfiles are documented as non-canonical. |
+| PASS | Package-manager policy | pnpm is canonical, enforced in package metadata, and backed by `pnpm-lock.yaml`. |
 | PASS | Agent checklist | Agent startup and review checklists point to foundation review, auth design, and migration baseline checks. |
 
 ## AI
