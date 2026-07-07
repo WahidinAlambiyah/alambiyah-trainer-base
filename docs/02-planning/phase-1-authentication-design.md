@@ -1,6 +1,6 @@
 # Phase 1 Authentication Design
 
-Status: Planned design for Phase 1. Do not implement until Phase 0 exits and a Phase 1 task explicitly authorizes code changes.
+Status: Planned design for Phase 1. Do not implement until the foundation design review is accepted and a Phase 1 task explicitly authorizes code changes.
 
 ## Scope
 

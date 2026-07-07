@@ -10,7 +10,7 @@ This backlog uses a Phase > Epic > Story > Task structure. Keep the backlog smal
 
 ##### TASK-FOUNDATION-001 - Refactor Documentation Handbook
 
-Status: In Progress
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Documentation Handbook
@@ -48,7 +48,7 @@ Create a clear engineering/product handbook for human developers and AI coding a
 
 ##### TASK-FOUNDATION-002 - Document Local Development Workflow
 
-Status: Planned
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Local Development Readiness
@@ -82,7 +82,7 @@ Document local setup, URLs, environment references, and safe validation commands
 
 ##### TASK-FOUNDATION-003 - Document Scaffold Policy
 
-Status: In Progress
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Foundation Blocker Resolution
@@ -112,7 +112,7 @@ Document how placeholder endpoints and future-phase modules must be labeled and 
 
 ##### TASK-FOUNDATION-004 - Document Phase 1 Auth Design and Threat Model
 
-Status: In Progress
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Foundation Blocker Resolution
@@ -142,7 +142,7 @@ Define the Phase 1 auth boundary, endpoint expectations, token lifecycle, securi
 
 ##### TASK-FOUNDATION-005 - Document Validation and Workflow Gates
 
-Status: In Progress
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Foundation Blocker Resolution
@@ -174,6 +174,151 @@ Document Phase 1 test expectations, CI gate expectations, package-manager policy
 - `git status --short`.
 - `git diff --check`.
 
+##### TASK-FOUNDATION-006 - Package Manager Config Cleanup
+
+Status: Planned
+Phase: Phase 0 - Foundation
+Epic: Engineering Governance
+Story: Foundation Follow-Up
+Scope: Config hygiene
+Depends on: Foundation design review acceptance
+
+###### Objective
+Remove non-canonical package-manager ambiguity after approval.
+
+###### Acceptance Criteria
+- pnpm remains canonical.
+- Non-canonical lockfiles are removed or otherwise resolved through an approved config cleanup.
+- Root package metadata records a `packageManager` field if the team chooses to enforce a pnpm version.
+- No package install or lockfile regeneration happens without explicit approval.
+
+###### Out of Scope
+- Dependency upgrades.
+- Application behavior changes.
+
+###### Files Allowed
+- `package.json` if approved.
+- Lockfiles if approved.
+- `docs/**` for documentation updates.
+
+###### Validation Commands
+- `git status --short`.
+- Package-manager consistency check when defined.
+
+##### TASK-FOUNDATION-007 - Migration Baseline Decision
+
+Status: Planned
+Phase: Phase 0 - Foundation
+Epic: Engineering Governance
+Story: Foundation Follow-Up
+Scope: Database process
+Depends on: Foundation design review acceptance
+
+###### Objective
+Decide whether Phase 1 uses an initial Prisma migration baseline or a documented local-only `prisma db push` strategy.
+
+###### Acceptance Criteria
+- The selected strategy is documented before the first DB-changing Phase 1 PR.
+- Production-like environments require reviewed migrations.
+- Migrations are not gitignored once production-like schema changes begin.
+
+###### Out of Scope
+- Creating migrations in this documentation pass.
+- Modifying Prisma schema models.
+
+###### Files Allowed
+- `docs/**`
+- `apps/api/prisma/**` only in a later approved migration task.
+
+###### Validation Commands
+- `git status --short`.
+- Prisma validation command when a later task changes schema or migrations.
+
+##### TASK-FOUNDATION-008 - Test Harness Setup
+
+Status: Planned
+Phase: Phase 1 - Authentication
+Epic: User Authentication
+Story: Validation Readiness
+Scope: Backend test setup
+Depends on: Phase 1 start approval
+
+###### Objective
+Add the test harness and scripts required to validate authentication behavior.
+
+###### Acceptance Criteria
+- API test scripts exist.
+- Auth unit and integration test patterns are available.
+- Phase 1 auth PRs can run the minimum tests documented in `docs/05-development/testing.md`.
+
+###### Out of Scope
+- Implementing product features outside authentication.
+- Mobile app.
+
+###### Files Allowed
+- `apps/api/**`
+- `package.json` files if explicitly approved.
+- `docs/**`
+
+###### Validation Commands
+- Auth test command added by the implementation task.
+- `pnpm --filter @alambiyah/api build`.
+
+##### TASK-FOUNDATION-009 - CI Workflow Setup
+
+Status: Planned
+Phase: Phase 1 - Authentication
+Epic: User Authentication
+Story: Validation Readiness
+Scope: CI configuration
+Depends on: Phase 1 start approval
+
+###### Objective
+Create or apply the minimum validation gate for Phase 1 PRs.
+
+###### Acceptance Criteria
+- CI installs with pnpm.
+- CI runs Prisma generate, API build, web build, lint, and tests when scripts exist.
+- Docs-only PR validation remains check-only and does not rewrite source.
+
+###### Out of Scope
+- Deployment automation.
+- Production release workflow.
+
+###### Files Allowed
+- `.github/**` if explicitly approved.
+- `docs/**`
+
+###### Validation Commands
+- CI workflow validation once a workflow exists.
+
+##### TASK-FOUNDATION-010 - Placeholder Endpoint Cleanup
+
+Status: Planned
+Phase: Phase 1 - Authentication
+Epic: User Authentication
+Story: Scaffold Hygiene
+Scope: Backend scaffold hygiene
+Depends on: Phase 1 start approval
+
+###### Objective
+Ensure auth-related placeholder routes and Swagger labels comply with scaffold policy before or during real auth implementation.
+
+###### Acceptance Criteria
+- Placeholder auth endpoints are either replaced by real implementation or clearly labeled as scaffold-only.
+- Swagger does not claim auth behavior exists before it is implemented.
+- Implemented auth endpoints satisfy the endpoint standard in `docs/03-architecture/scaffold-policy.md`.
+
+###### Out of Scope
+- Future workout, AI, mobile, or commercial product features.
+
+###### Files Allowed
+- `apps/api/src/modules/auth/**`
+- `docs/**`
+
+###### Validation Commands
+- `pnpm --filter @alambiyah/api build`.
+
 ## Phase 1 - Authentication
 
 ### Epic: User Authentication
@@ -187,7 +332,7 @@ Phase: Phase 1 - Authentication
 Epic: User Authentication
 Story: Register User
 Scope: Backend only
-Depends on: Phase 0 complete
+Depends on: Foundation design review accepted with recommendations
 
 ###### Objective
 Create a user registration endpoint with password hashing and a safe response.

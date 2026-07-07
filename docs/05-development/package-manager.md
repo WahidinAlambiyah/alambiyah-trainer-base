@@ -15,6 +15,10 @@ Contributors and AI agents should use pnpm commands for workspace install, build
 - AI agents and contributors must not introduce npm, Yarn, or Bun lockfiles during normal work.
 - Existing non-canonical lockfiles must not be deleted in documentation-only tasks unless the task explicitly approves repository cleanup.
 
+## Current Repository State
+
+The repository currently still contains non-canonical lockfiles. This is a tracked recommendation, not a blocker to starting Phase 1 if the team accepts the risk. A future config cleanup task should remove or otherwise resolve non-canonical lockfiles and optionally add a root `packageManager` field.
+
 ## packageManager Field
 
 The root `package.json` should add a `packageManager` field later if the project decides to enforce a specific pnpm version. That change affects package metadata and should be done in an approved configuration task, not in documentation-only work.

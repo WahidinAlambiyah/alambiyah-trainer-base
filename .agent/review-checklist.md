@@ -13,4 +13,6 @@ When reviewing AI-generated changes:
 - Did it preserve canonical Prisma model names?
 - Did scaffold endpoints remain clearly labeled as scaffold-only?
 - Did auth-related changes follow the Phase 1 authentication design before implementation?
+- Did the reviewer avoid treating mitigated findings as resolved?
+- Did DB-changing work check the migration baseline decision?
 - Did it report skipped validation clearly?

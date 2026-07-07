@@ -1,6 +1,6 @@
 # Scaffold Policy
 
-The repository is in Phase 0 - Foundation. Some backend modules and routes may exist as scaffolding before their implementation phase. Scaffolding is allowed only when it is clear to reviewers, contributors, API consumers, and AI agents that the behavior is not production-ready.
+The repository is moving from Phase 0 - Foundation into Phase 1 readiness. Some backend modules and routes may exist as scaffolding before their implementation phase. Scaffolding is allowed only when it is clear to reviewers, contributors, API consumers, and AI agents that the behavior is not production-ready.
 
 ## Placeholder Endpoint Rules
 

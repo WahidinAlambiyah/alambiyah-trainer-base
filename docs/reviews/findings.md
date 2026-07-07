@@ -1,6 +1,6 @@
 # Foundation Audit Findings
 
-This file tracks the Phase 0 blocker findings currently in scope for `chore/resolve-foundation-blockers`. Status values are `Open`, `Mitigated`, `Resolved`, or `Deferred`.
+This file tracks the Phase 0 readiness findings. Status values are `Open`, `Mitigated`, `Resolved`, `Accepted Risk`, or `Deferred`.
 
 ## FND-001
 
@@ -14,19 +14,19 @@ Critical
 
 Status
 
-Open
+Accepted Risk
 
 Current Situation
 
-Phase 0 - Foundation is still marked `In Progress` and Phase 1 Authentication depends on Phase 0 completion.
+Phase 0 - Foundation is marked ready for Phase 1 with recommendations, not complete. Remaining implementation/config hygiene is explicitly tracked.
 
 Impact
 
-Starting Phase 1 now would violate phase governance and weaken review discipline.
+Starting Phase 1 is acceptable only if the team accepts the documented recommendations and does not treat mitigated findings as resolved.
 
 Recommendation
 
-Keep Phase 0 open until its exit criteria are met. Use `docs/reviews/foundation-blocker-resolution-plan.md` and the Phase 0 backlog to track remaining work.
+Use `docs/reviews/foundation-design-review.md`, `docs/reviews/foundation-blocker-resolution-plan.md`, and the Phase 0/Phase 1 backlog to govern remaining recommendations.
 
 Target Phase
 

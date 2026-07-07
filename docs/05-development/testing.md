@@ -3,7 +3,7 @@
 ## Current Test Status
 The documentation currently defines the testing strategy. Test implementation should be added with the relevant feature phases.
 
-No test files are added by Phase 0 blocker documentation work. Test scripts may need to be added in a later approved implementation task before Phase 1 can be considered ready to merge.
+No test files are added by Phase 0 readiness documentation work. Test scripts and test files must be added during Phase 1 before authentication implementation can be considered complete.
 
 ## Strategy
 - Prefer service-level backend tests for business rules.
