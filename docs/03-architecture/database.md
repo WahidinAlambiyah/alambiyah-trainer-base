@@ -72,6 +72,15 @@ Future audit expansion, such as `createdBy`, `updatedBy`, or audit logs, require
 - Destructive changes require backup and rollback planning.
 - Raw SQL is allowed only when Prisma cannot express the required behavior cleanly.
 
+## Migration Baseline Policy
+The current Prisma schema is the scaffold baseline for Phase 0.
+
+Before Phase 1 implementation begins, the project must decide whether to:
+- Create and commit an initial Prisma migration baseline.
+- Use `prisma db push` only for local-only development while explicitly documenting that no production-like environment depends on it.
+
+Production-like environments must use reviewed Prisma migrations. Migrations must not remain gitignored once production-like schema changes begin. Destructive schema changes need rollback notes and review before merge.
+
 ## Seed Strategy
 - Seed data should be deterministic.
 - Seed scripts must not include real user data.

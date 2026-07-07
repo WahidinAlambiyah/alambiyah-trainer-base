@@ -10,6 +10,8 @@
 pnpm install
 ```
 
+See [Package Manager Policy](package-manager.md) for pnpm and lockfile rules.
+
 ## Run API
 ```bash
 pnpm dev:api
@@ -55,3 +57,8 @@ Important categories:
 
 ## Documentation-Only Work
 Do not run commands that rewrite source files during documentation-only tasks.
+
+## Related Development Docs
+- [Testing](testing.md)
+- [CI/CD](ci-cd.md)
+- [Package Manager Policy](package-manager.md)
