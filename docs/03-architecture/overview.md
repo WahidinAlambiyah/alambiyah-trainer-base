@@ -59,6 +59,7 @@ Future:
 
 ## Related Documents
 - [API Conventions](api-conventions.md)
+- [Scaffold Policy](scaffold-policy.md)
 - [Database](database.md)
 - [Coding Standards](coding-standards.md)
 - [ADR Index](../06-adr/0001-monorepo.md)

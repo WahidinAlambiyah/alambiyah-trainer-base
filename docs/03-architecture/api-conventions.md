@@ -26,6 +26,7 @@ The API is the contract between clients and backend business logic. Current loca
 - `409 Conflict`: state conflict or duplicate unique field.
 - `422 Unprocessable Entity`: syntactically valid request that violates business rules.
 - `429 Too Many Requests`: rate limit exceeded.
+- `501 Not Implemented`: scaffold-only endpoint that is intentionally not implemented yet.
 - `500 Internal Server Error`: unexpected server failure.
 
 ## Response Format
@@ -91,6 +92,12 @@ Idempotency keys should be stored temporarily in Upstash Redis REST with a clear
 - Validate body, params, and query input with DTOs.
 - Reject unknown fields.
 - Do not rely on frontend validation for security or data integrity.
+
+## Scaffold Endpoints
+- Placeholder endpoints must follow [Scaffold Policy](scaffold-policy.md).
+- Swagger summaries must clearly identify scaffold-only endpoints.
+- Scaffold endpoints must not be treated as implemented acceptance criteria.
+- Implemented endpoints must replace scaffold behavior with DTO validation, service-owned logic, tests, and current documentation.
 
 ## Swagger Requirements
 - Public endpoints must have Swagger tags and summaries.

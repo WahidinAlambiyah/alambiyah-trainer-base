@@ -78,6 +78,102 @@ Document local setup, URLs, environment references, and safe validation commands
 - Documentation review.
 - `git status --short`.
 
+#### Story: Foundation Blocker Resolution
+
+##### TASK-FOUNDATION-003 - Document Scaffold Policy
+
+Status: In Progress
+Phase: Phase 0 - Foundation
+Epic: Engineering Governance
+Story: Foundation Blocker Resolution
+Scope: Documentation only
+Depends on: TASK-FOUNDATION-001
+
+###### Objective
+Document how placeholder endpoints and future-phase modules must be labeled and reviewed.
+
+###### Acceptance Criteria
+- Scaffold policy exists under `docs/03-architecture`.
+- API conventions link to scaffold policy.
+- Agent backend and review checklist mention scaffold-only endpoint review.
+
+###### Out of Scope
+- Changing controllers.
+- Changing Swagger decorators.
+- Implementing endpoint behavior.
+
+###### Files Allowed
+- `docs/**`
+- `.agent/**`
+
+###### Validation Commands
+- `git status --short`.
+- `git diff --check`.
+
+##### TASK-FOUNDATION-004 - Document Phase 1 Auth Design and Threat Model
+
+Status: In Progress
+Phase: Phase 0 - Foundation
+Epic: Engineering Governance
+Story: Foundation Blocker Resolution
+Scope: Documentation only
+Depends on: TASK-FOUNDATION-003
+
+###### Objective
+Define the Phase 1 auth boundary, endpoint expectations, token lifecycle, security concerns, and test expectations before implementation.
+
+###### Acceptance Criteria
+- Phase 1 auth design document exists under `docs/02-planning`.
+- Auth design covers register, login, refresh, logout, and `me`.
+- Auth design includes password hashing, token lifetime, revocation, replay handling, rate limiting, CORS, secret validation, logging, errors, Swagger, tests, and out-of-scope items.
+
+###### Out of Scope
+- Implementing authentication.
+- Creating auth tests.
+- Changing Prisma schema.
+
+###### Files Allowed
+- `docs/**`
+- `.agent/**`
+
+###### Validation Commands
+- `git status --short`.
+- `git diff --check`.
+
+##### TASK-FOUNDATION-005 - Document Validation and Workflow Gates
+
+Status: In Progress
+Phase: Phase 0 - Foundation
+Epic: Engineering Governance
+Story: Foundation Blocker Resolution
+Scope: Documentation only
+Depends on: TASK-FOUNDATION-003
+
+###### Objective
+Document Phase 1 test expectations, CI gate expectations, package-manager policy, and migration baseline policy.
+
+###### Acceptance Criteria
+- Testing docs include minimum Phase 1 auth test strategy.
+- CI/CD docs define the minimum Phase 1 PR gate without creating a workflow.
+- Package manager docs declare pnpm canonical and non-pnpm lockfiles non-canonical.
+- Database docs include Migration Baseline Policy.
+- Findings statuses are updated conservatively.
+
+###### Out of Scope
+- Creating CI workflow files.
+- Adding test files or test scripts.
+- Deleting lockfiles.
+- Creating migrations.
+
+###### Files Allowed
+- `docs/**`
+- `.agent/**`
+
+###### Validation Commands
+- `rg` searches for contradictions.
+- `git status --short`.
+- `git diff --check`.
+
 ## Phase 1 - Authentication
 
 ### Epic: User Authentication

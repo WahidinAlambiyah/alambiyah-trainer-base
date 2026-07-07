@@ -6,7 +6,7 @@ Do not implement future phases unless explicitly requested. Current phase: Phase
 
 | Phase | Status | Progress | Milestone |
 |---|---|---:|---|
-| Phase 0 - Foundation | In Progress | 60% | M1 Foundation |
+| Phase 0 - Foundation | In Progress | 75% | M1 Foundation |
 | Phase 1 - Authentication | Planned | 0% | M2 Authentication |
 | Phase 2 - User Profile & Exercise Master | Planned | 0% | M3 Workout CRUD |
 | Phase 3 - Workout Planning | Planned | 0% | M3 Workout CRUD |
@@ -19,7 +19,7 @@ Do not implement future phases unless explicitly requested. Current phase: Phase
 ## Phase 0 - Foundation
 Status: In Progress
 
-Progress: 60%
+Progress: 75%
 
 Objective: Establish project structure, engineering governance, environment guidance, and baseline documentation.
 
@@ -29,6 +29,10 @@ Deliverables:
 - AI-agent guidance.
 - API and web scaffolds.
 - Shared package structure.
+- Foundation blocker resolution plan.
+- Scaffold policy.
+- Phase 1 authentication design and threat model.
+- Testing, CI, package-manager, and migration baseline policies.
 
 Dependencies: None.
 
@@ -37,12 +41,15 @@ Exit Criteria:
 - Architecture decisions are recorded.
 - Stale future-only references are removed.
 - Next executable tasks are clear.
+- Phase 1 readiness blockers are either resolved, mitigated, or explicitly tracked.
 
 Milestone: M1 Foundation.
 
 Task Summary:
 - Engineering governance documentation.
 - Environment and deployment documentation.
+- Foundation blocker policy documentation.
+- Phase 1 authentication readiness planning.
 
 ## Phase 1 - Authentication
 Status: Planned
@@ -70,6 +77,7 @@ Milestone: M2 Authentication.
 Task Summary:
 - Backend auth vertical slice.
 - Web auth integration after backend contract exists.
+- Follow `docs/02-planning/phase-1-authentication-design.md` before implementation.
 
 ## Phase 2 - User Profile & Exercise Master
 Status: Planned
