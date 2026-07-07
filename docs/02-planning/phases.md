@@ -6,7 +6,7 @@ Do not implement future phases unless explicitly requested. Current phase: Phase
 
 | Phase | Status | Progress | Milestone |
 |---|---|---:|---|
-| Phase 0 - Foundation | In Progress | 75% | M1 Foundation |
+| Phase 0 - Foundation | Ready for Phase 1 with recommendations | 90% | M1 Foundation |
 | Phase 1 - Authentication | Planned | 0% | M2 Authentication |
 | Phase 2 - User Profile & Exercise Master | Planned | 0% | M3 Workout CRUD |
 | Phase 3 - Workout Planning | Planned | 0% | M3 Workout CRUD |
@@ -17,9 +17,9 @@ Do not implement future phases unless explicitly requested. Current phase: Phase
 | Phase 8 - Mobile Application | Future | 0% | Future Mobile |
 
 ## Phase 0 - Foundation
-Status: In Progress
+Status: Ready for Phase 1 with recommendations
 
-Progress: 75%
+Progress: 90%
 
 Objective: Establish project structure, engineering governance, environment guidance, and baseline documentation.
 
@@ -42,6 +42,7 @@ Exit Criteria:
 - Stale future-only references are removed.
 - Next executable tasks are clear.
 - Phase 1 readiness blockers are either resolved, mitigated, or explicitly tracked.
+- Foundation design review records accepted risks and Phase 1 entry criteria.
 
 Milestone: M1 Foundation.
 
@@ -50,6 +51,7 @@ Task Summary:
 - Environment and deployment documentation.
 - Foundation blocker policy documentation.
 - Phase 1 authentication readiness planning.
+- Remaining config, migration, test, and CI hygiene tracked as follow-up work.
 
 ## Phase 1 - Authentication
 Status: Planned
@@ -65,7 +67,7 @@ Deliverables:
 - Swagger documentation.
 - Auth tests.
 
-Dependencies: Phase 0 complete.
+Dependencies: Phase 0 ready with recommendations accepted.
 
 Exit Criteria:
 - Auth flows pass validation and tests.

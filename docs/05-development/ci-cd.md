@@ -31,6 +31,8 @@ pnpm -r test
 
 If test scripts do not exist yet, CI design should make that gap visible instead of silently skipping auth validation.
 
+No CI workflow exists yet. This is a tracked recommendation for Phase 1, not a claim that CI is already operational.
+
 ## Docs-Only PR Validation
 
 Documentation-only PRs should avoid commands that rewrite source files. Minimum validation:

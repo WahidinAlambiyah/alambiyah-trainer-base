@@ -81,6 +81,8 @@ Before Phase 1 implementation begins, the project must decide whether to:
 
 Production-like environments must use reviewed Prisma migrations. Migrations must not remain gitignored once production-like schema changes begin. Destructive schema changes need rollback notes and review before merge.
 
+Phase 1 may start with this decision tracked, but the first DB-changing Phase 1 PR must explicitly choose the baseline strategy before changing schema or relying on new database state.
+
 ## Seed Strategy
 - Seed data should be deterministic.
 - Seed scripts must not include real user data.
