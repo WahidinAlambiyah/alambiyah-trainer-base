@@ -46,7 +46,7 @@ Optional documentation checks may include targeted `rg` searches for stale terms
 
 ## Package Manager Consistency Check
 
-CI should eventually fail when npm, Yarn, or Bun lockfiles are introduced without approval. Until the lockfile cleanup task is approved, CI documentation treats pnpm as canonical and other lockfiles as non-canonical repository debt.
+CI should fail when npm, Yarn, or Bun lockfiles are introduced without approval. pnpm is canonical and `pnpm-lock.yaml` is the only accepted lockfile.
 
 ## Formatter Safety
 

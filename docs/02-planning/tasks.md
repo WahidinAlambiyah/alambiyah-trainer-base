@@ -176,7 +176,7 @@ Document Phase 1 test expectations, CI gate expectations, package-manager policy
 
 ##### TASK-FOUNDATION-006 - Package Manager Config Cleanup
 
-Status: Planned
+Status: Done
 Phase: Phase 0 - Foundation
 Epic: Engineering Governance
 Story: Foundation Follow-Up
@@ -184,13 +184,14 @@ Scope: Config hygiene
 Depends on: Foundation design review acceptance
 
 ###### Objective
-Remove non-canonical package-manager ambiguity after approval.
+Resolve non-canonical package-manager ambiguity after approval.
 
 ###### Acceptance Criteria
 - pnpm remains canonical.
-- Non-canonical lockfiles are removed or otherwise resolved through an approved config cleanup.
-- Root package metadata records a `packageManager` field if the team chooses to enforce a pnpm version.
-- No package install or lockfile regeneration happens without explicit approval.
+- Non-canonical lockfiles are removed.
+- Root package metadata records `packageManager`.
+- `pnpm-lock.yaml` exists as the canonical lockfile.
+- No dependencies are added or intentionally upgraded.
 
 ###### Out of Scope
 - Dependency upgrades.

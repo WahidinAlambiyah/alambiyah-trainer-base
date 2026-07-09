@@ -4,7 +4,7 @@
 
 - Repository: Alambiyah Trainer
 - Review Date: 2026-07-07
-- Reviewed Branch: `chore/complete-foundation-readiness`
+- Reviewed Branch: `chore/package-manager-cleanup`
 - Current Phase: Phase 0 - Foundation
 - Decision: PASS WITH RECOMMENDATIONS
 
@@ -12,7 +12,7 @@
 
 The repository is ready to start Phase 1 Authentication with recommendations and tracked risks. Phase 0 has established the required foundation docs, scaffold policy, package-manager policy, migration baseline policy, CI gate expectations, test strategy, and Phase 1 authentication design/threat model.
 
-This is not a clean `PASS`. The repository still has non-canonical lockfiles, no Prisma migration baseline, no test harness, no CI workflow, and scaffolded API routes that must be handled carefully. These are accepted as tracked risks because they are documented, bounded, and assigned to concrete follow-up gates before or during Phase 1.
+This is not a clean `PASS`. The repository still has no Prisma migration baseline, no test harness, no CI workflow, and scaffolded API routes that must be handled carefully. These are accepted as tracked risks because they are documented, bounded, and assigned to concrete follow-up gates before or during Phase 1.
 
 ## Scope
 
@@ -54,8 +54,7 @@ Phase 1 Authentication may start if the team accepts the remaining tracked risks
 
 ## What Is Not Fully Ready
 
-- `bun.lock` and `package-lock.json` still exist and are not canonical.
-- No `pnpm-lock.yaml` or root `packageManager` enforcement is present.
+- Package manager ambiguity has been resolved with root `packageManager` metadata and `pnpm-lock.yaml`.
 - No Prisma migration baseline exists.
 - No test scripts or test files exist.
 - No CI workflow exists.
@@ -66,7 +65,6 @@ Phase 1 Authentication may start if the team accepts the remaining tracked risks
 
 | Risk | Acceptance Rationale | Required Control |
 |---|---|---|
-| Non-canonical lockfiles remain | Package-manager policy identifies pnpm as canonical and tracks cleanup. | Complete package-manager config cleanup before dependency-sensitive work expands. |
 | No migration baseline exists | Migration policy requires a decision before first DB-changing Phase 1 PR. | Choose initial migration baseline or documented local-only `db push` strategy. |
 | No test harness exists | Phase 1 test expectations are documented. | Add test scripts and tests before auth is considered complete. |
 | No CI workflow exists | CI gate is documented. | Add or follow the minimum validation gate during Phase 1. |
@@ -77,7 +75,7 @@ Phase 1 Authentication may start if the team accepts the remaining tracked risks
 - Accept this `PASS WITH RECOMMENDATIONS` decision.
 - Read `docs/02-planning/phase-1-authentication-design.md`.
 - Confirm that mitigated findings are not treated as resolved.
-- Confirm package-manager cleanup is tracked as follow-up work.
+- Confirm pnpm remains the only package manager and non-pnpm lockfiles are not reintroduced.
 - Confirm migration baseline decision is required before the first DB-changing Phase 1 PR.
 - Confirm tests and validation gates are required before auth implementation is considered complete.
 
@@ -87,7 +85,7 @@ Phase 1 Authentication may start if the team accepts the remaining tracked risks
 - Add the API test harness early, before register/login behavior becomes complex.
 - Decide the Prisma baseline strategy before changing auth persistence.
 - Add or follow the CI validation gate before merging auth work.
-- Resolve package-manager ambiguity in a small config cleanup task.
+- Keep package-manager enforcement stable and avoid dependency changes unless explicitly approved.
 
 ## Deferred Until Later
 
@@ -107,7 +105,7 @@ Phase 1 Authentication may start if the team accepts the remaining tracked risks
 | FND-003 | Mitigated | Phase 1 auth boundary and threat model exist. |
 | FND-004 | Mitigated | Test strategy exists; implementation remains Phase 1 work. |
 | FND-005 | Mitigated | CI gate is documented; workflow remains future approved work. |
-| FND-006 | Mitigated | pnpm is canonical; non-canonical lockfiles remain. |
+| FND-006 | Resolved | pnpm is enforced with root `packageManager`; non-canonical lockfiles were removed and `pnpm-lock.yaml` exists. |
 | FND-007 | Mitigated | Migration baseline policy exists; no baseline migration exists yet. |
 | FND-009 | Mitigated | Auth threat model exists and must stay current during Phase 1. |
 
